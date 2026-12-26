@@ -336,9 +336,17 @@ class DCLogic {
 class Component extends DCLogic {
   componentDidMount() { this.go('about'); }
   componentWillUnmount() { clearTimeout(this.timer); }
+  pulse() {
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const req = document.getElementById('flash-req'), res = document.getElementById('flash-res');
+    if (req && req.animate) req.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 1100, easing: 'ease-out' });
+    if (res && res.animate) res.animate([{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }], { duration: 1400, delay: 550, easing: 'ease-out' });
+  }
   go(id) {
     clearTimeout(this.timer);
     this.setState({ ep: id, loading: true, shot: 'week', flow: ((this.state && this.state.flow) || 0) + 1 });
+    this.pulse();
     const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.timer = setTimeout(() => this.setState({ loading: false, ms: 18 + Math.floor(Math.random() * 40) }), reduce ? 0 : 900);
   }

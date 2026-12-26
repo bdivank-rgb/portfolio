@@ -74,3 +74,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #7CC8FF;outline-offset:2p
 .shot{transition:opacity .45s ease}
 .dots{background-image:radial-gradient(#1C2533 1px,transparent 1px);background-size:26px 26px}
 @media (prefers-reduced-motion: reduce){.rise,.jl,.pulse,.pop,.seg,.now,.node,.nodeb,.trail,.caret{animation:none}.pkt,.pktb{animation:none;opacity:0}.card,.lift,.arrow{transition:none}.card:hover,.lift:hover{transform:none}.bar{animation:none;transform:none;width:100%}.ep,.btn,.chip,.shot{transition:none}.btn:hover{transform:none}}
+
+/* Living background: slowly colour-shifting clouds + glow on every request */
+.live{position:relative;isolation:isolate;overflow:hidden}
+.bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.clouds{position:absolute;inset:0;animation:hue 30s linear infinite}
+@keyframes hue{0%{filter:hue-rotate(0deg)}30%{filter:hue-rotate(-38deg)}62%{filter:hue-rotate(48deg)}100%{filter:hue-rotate(0deg)}}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);will-change:transform;animation:drift 20s ease-in-out infinite alternate}
+.b1{width:820px;height:620px;left:-160px;top:-240px;background:#2563C9;opacity:.6}
+.b2{width:700px;height:580px;right:-180px;top:80px;background:#0F7A6C;opacity:.55;animation-duration:24s;animation-delay:-8s}
+.b3{width:660px;height:520px;left:30%;top:-120px;background:#4B3FC4;opacity:.42;animation-duration:28s;animation-delay:-14s}
+.b4{width:620px;height:500px;left:-120px;top:900px;background:#1E5AA8;opacity:.4;animation-duration:32s;animation-delay:-20s}
+.b5{width:600px;height:480px;right:-100px;top:1250px;background:#3A2F9E;opacity:.38;animation-duration:26s;animation-delay:-5s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(140px,70px) scale(1.15)}66%{transform:translate(-90px,150px) scale(.92)}100%{transform:translate(70px,-60px) scale(1.08)}}
+.flash{position:absolute;inset:0;opacity:0}
+.flash.req{background:radial-gradient(ellipse 90% 55% at 50% 10%,rgba(80,170,255,.42),transparent 70%)}
+.flash.res{background:radial-gradient(ellipse 90% 55% at 50% 10%,rgba(80,230,160,.36),transparent 70%)}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 40%,rgba(11,15,21,.65) 100%)}
+@media (max-width: 700px){.blob{filter:blur(70px)}.b1{width:520px;height:420px}.b2{width:440px;height:380px}.b3{width:420px;height:340px}}
+@media (prefers-reduced-motion: reduce){.blob,.clouds{animation:none}}
