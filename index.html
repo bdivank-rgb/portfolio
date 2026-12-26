@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divank Bhardwaj – Backend-Entwickler (Java, Spring Boot)</title>
+<meta name="description" content="Portfolio von Divank Bhardwaj: Wirtschaftsinformatik-Student an der FAU, Backend mit Java, Spring Boot und MySQL. Das Portfolio funktioniert wie eine API.">
+<meta property="og:title" content="Divank Bhardwaj – Mein Portfolio ist eine API">
+<meta property="og:description" content="Backend mit Java, Spring Boot und MySQL. Wähle einen Endpoint und klick auf Send.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0F15">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="dots" style="min-height: 100vh; background-color: #0B0F15; color: #E8ECF3; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<div id="r-header" class="region"></div>
+<div id="r-hero" class="region"></div>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 56px">
+<div class="rise" style="animation-delay: .2s; display: flex; flex-wrap: wrap; background: #10151E; border: 1px solid #222C3D; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.5)">
+<div id="r-nav" class="region"></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div id="r-req" class="region"></div>
+<div id="r-flow" class="region"></div>
+<div id="r-cbody" class="region"></div>
+<div id="r-status" class="region"></div>
+<div id="r-body" class="region"></div>
+</div>
+</div>
+</section>
+<div id="r-footer" class="region"></div>
+</div>
+<noscript><p style="max-width: 640px; margin: 40px auto; padding: 0 24px; color: #E8ECF3; font-family: sans-serif">Diese Seite braucht JavaScript. Kontakt: <a href="mailto:divankbhardwaj5@gmail.com">divankbhardwaj5@gmail.com</a> · <a href="https://github.com/bdivank-rgb">GitHub</a></p></noscript>
+<template data-region="header">
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #7CC8FF; color: #0B1220; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">DB</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">Divank Bhardwaj</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #BFEFD0"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #6EE7A0"></span>{{t.available}}</span>
+<div role="group" aria-label="Language" style="display: flex; border: 1px solid #2A3548; border-radius: 999px; padding: 3px">
+<button class="btn" onClick="{{setDe}}" aria-pressed="{{isDe}}" style="{{deStyle}}">DE</button>
+<button class="btn" onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">EN</button>
+</div>
+</div>
+</header>
+</template>
+<template data-region="hero">
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 36px">
+<h1 class="rise" style="margin: 0; max-width: 15em; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.03; letter-spacing: -0.035em">{{t.title1}} <span style="color: #7CC8FF">{{t.title2}}</span><span class="caret" aria-hidden="true" style="display: inline-block; width: 0.08em; height: 0.82em; margin-left: 0.08em; vertical-align: -0.06em; background: #7CC8FF"></span></h1>
+<p class="rise" style="margin: 18px 0 0; max-width: 40em; font-size: 19px; color: #AEB8C8; animation-delay: .1s">{{t.sub}}</p>
+</section>
+</template>
+<template data-region="nav">
+<nav class="epnav" aria-label="Endpoints" style="flex: 1 1 250px; max-width: 100%; border-right: 1px solid #1E2736; background: #0E131B; padding: 18px 12px">
+<div style="padding: 0 10px 12px; font-size: 13px; color: #8E9BB0; font-weight: 600">{{t.collection}}</div>
+<div class="eplist" style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{endpoints}}" as="e" hint-placeholder-count="5">
+<button class="ep" onClick="{{e.pick}}" aria-current="{{e.current}}" style="{{e.style}}"><span style="{{e.methodStyle}}">{{e.method}}</span><span>{{e.path}}</span></button>
+</sc-for>
+</div>
+<div class="ephint" style="margin: 22px 10px 0; padding-top: 16px; border-top: 1px solid #1E2736; font-size: 13px; line-height: 1.55; color: #8E9BB0">{{t.hint}}</div>
+</nav>
+</template>
+<template data-region="req">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 18px; border-bottom: 1px solid #1E2736">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 10px; background: #0B0F15; border: 1px solid #263043; font-family: 'JetBrains Mono', monospace; font-size: 14px; overflow: hidden">
+<span style="{{reqMethodStyle}}">{{cur.method}}</span>
+<span class="urlhost" style="color: #8E9BB0; white-space: nowrap">https://divank.dev</span><span class="urlpath" style="color: #E8ECF3; white-space: nowrap; margin-left: -12px">/api{{cur.path}}</span>
+</div>
+<button class="btn" onClick="{{send}}" style="min-height: 46px; padding: 0 26px; border: 0; border-radius: 10px; background: #7CC8FF; color: #0B1220; font: 600 15px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">Send<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+</div>
+</template>
+<template data-region="flow">
+<div style="padding: 14px 18px 16px; border-bottom: 1px solid #1E2736; background: #0C1118">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-bottom: 12px; font-size: 12.5px">
+<span style="color: #AEB8C8; font-weight: 600">{{t.flowTitle}}</span>
+<span class="flowlegend" style="display: inline-flex; gap: 14px; color: #8E9BB0"><span><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #7CC8FF; margin-right: 6px"></span>Request</span><span><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6EE7A0; margin-right: 6px"></span>Response</span></span>
+</div>
+<div style="overflow-x: auto">
+<sc-if value="{{flowA}}" hint-placeholder-val="{{ false }}">
+<div class="flowgrid" style="position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; min-width: 640px">
+<div class="flowtrack" style="position: absolute; left: 8.33%; right: 8.33%; top: 6px; height: 2px; background: #1E2736"></div>
+<div class="trail flowtrack" style="position: absolute; left: 8.33%; right: 8.33%; top: 6px; height: 2px; background: linear-gradient(90deg, rgba(124,200,255,.15), rgba(124,200,255,.55))"></div>
+<span class="pkt" style="position: absolute; top: 1px; left: 91.67%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #7CC8FF; box-shadow: 0 0 14px 4px rgba(124,200,255,.6); opacity: 0; z-index: 2"></span>
+<span class="pktb" style="animation-delay: .85s; position: absolute; top: 1px; left: 8.33%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #6EE7A0; box-shadow: 0 0 14px 4px rgba(110,231,160,.6); opacity: 0; z-index: 2"></span>
+<div class="flowcol flowclient" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.05s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 1.40s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">Client</span><span class="ls">Client</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">{{t.flowBrowser}}</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.20s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 1.29s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">DTO</span><span class="ls">DTO</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">@Valid</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.35s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 1.18s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">@RestController</span><span class="ls">Controller</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">Controller</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.50s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 1.07s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">@Service</span><span class="ls">Service</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">Service</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.65s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 0.96s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">JpaRepository</span><span class="ls">Repository</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">Repository</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.80s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 0.85s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">MySQL</span><span class="ls">MySQL</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">{{t.flowDb}}</span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{flowB}}" hint-placeholder-val="{{ true }}">
+<div class="flowgrid" style="position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; min-width: 640px">
+<div class="flowtrack" style="position: absolute; left: 8.33%; right: 8.33%; top: 6px; height: 2px; background: #1E2736"></div>
+<div class="trail flowtrack" style="position: absolute; left: 8.33%; right: 8.33%; top: 6px; height: 2px; background: linear-gradient(90deg, rgba(124,200,255,.15), rgba(124,200,255,.55))"></div>
+<span class="pkt" style="position: absolute; top: 1px; left: 91.67%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #7CC8FF; box-shadow: 0 0 14px 4px rgba(124,200,255,.6); opacity: 0; z-index: 2"></span>
+<span class="pktb" style="animation-delay: .85s; position: absolute; top: 1px; left: 8.33%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #6EE7A0; box-shadow: 0 0 14px 4px rgba(110,231,160,.6); opacity: 0; z-index: 2"></span>
+<div class="flowcol flowclient" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.05s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 1.40s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">Client</span><span class="ls">Client</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">{{t.flowBrowser}}</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.20s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 1.29s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">DTO</span><span class="ls">DTO</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">@Valid</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.35s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 1.18s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">@RestController</span><span class="ls">Controller</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">Controller</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.50s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 1.07s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">@Service</span><span class="ls">Service</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">Service</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.65s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 0.96s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">JpaRepository</span><span class="ls">Repository</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">Repository</span>
+</div>
+<div class="flowcol" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding-top: 20px">
+<span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; width: 2px; height: 12px; margin-left: -1px; background: #263043"></span>
+<div class="node flownode" style="animation-delay: 0.80s; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #0E131B; border: 1px solid #2E3B52; color: #E8ECF3; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden"><span class="nodeb" style="animation-delay: 0.85s; display: block; padding: 4px; border-radius: 6px; line-height: 1.2"><span class="lf">MySQL</span><span class="ls">MySQL</span></span></div>
+<span class="flowsub" style="font-size: 11.5px; color: #8E9BB0; text-align: center">{{t.flowDb}}</span>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</template>
+<template data-region="cbody">
+<sc-if value="{{isContact}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 18px; border-bottom: 1px solid #1E2736">
+<div style="font-size: 13px; color: #8E9BB0; margin-bottom: 8px">Body · JSON</div>
+<pre style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #0B0F15; border: 1px solid #263043; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7; color: #C3CBD8; white-space: pre-wrap">{ <span style="color: #7CC8FF">"from"</span>: <span style="color: #9EE0A8">"{{t.bodyFrom}}"</span>, <span style="color: #7CC8FF">"message"</span>: <span style="color: #9EE0A8">"{{t.bodyMsg}}"</span> }</pre>
+</div>
+</sc-if>
+</template>
+<template data-region="status">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #1E2736; min-height: 58px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 14px; font-size: 14px">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><span style="color: #8E9BB0">{{t.sending}}</span></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ true }}">
+<span class="pop" style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: #12241A; color: #8FE3B0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #6EE7A0"></span>{{status}}</span>
+<span style="color: #8E9BB0; font-family: 'JetBrains Mono', monospace; font-size: 13px">{{ms}} ms</span>
+</sc-if>
+</div>
+<div role="tablist" aria-label="Response view" style="display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: #0B0F15">
+<button class="btn" role="tab" aria-selected="{{isPreview}}" onClick="{{showPreview}}" style="{{previewTab}}">Preview</button>
+<button class="btn" role="tab" aria-selected="{{isJson}}" onClick="{{showJson}}" style="{{jsonTab}}">JSON</button>
+</div>
+</div>
+</template>
+<template data-region="body">
+<div class="rbody" style="position: relative; flex: 1; min-height: 480px; padding: 28px 30px 34px">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 2px; overflow: hidden; background: #1A2230"><div class="bar" style="width: 40%; height: 100%; background: #7CC8FF"></div></div>
+</sc-if>
+
+<sc-if value="{{showJsonBody}}" hint-placeholder-val="{{ false }}">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.75; white-space: pre; overflow-x: auto; color: #C3CBD8">
+<sc-for list="{{jsonLines}}" as="l" hint-placeholder-count="12"><div class="jl" style="{{l.style}}"><sc-for list="{{l.segs}}" as="sg" hint-placeholder-count="3"><span style="{{sg.c}}">{{sg.x}}</span></sc-for></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{pvAbout}}" hint-placeholder-val="{{ true }}">
+<div>
+<div class="rise" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.2vw, 54px); line-height: 1; letter-spacing: -0.03em">Divank Bhardwaj</h2>
+<p style="margin: 16px 0 0; font-size: 19px; color: #C3CBD8; max-width: 30em">{{t.aboutLine}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px">
+<button class="btn" onClick="{{goProjects}}" style="min-height: 46px; padding: 0 20px; border: 0; border-radius: 10px; background: #7CC8FF; color: #0B1220; font: 600 15px Inter, sans-serif; cursor: pointer">GET /projects</button>
+<button class="btn ghost" onClick="{{goContact}}" style="min-height: 46px; padding: 0 20px; border: 1px solid #36425A; border-radius: 10px; background: transparent; color: #E8ECF3; font: 600 15px Inter, sans-serif; cursor: pointer">POST /contact</button>
+</div>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px; padding: 22px 24px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px; font-size: 15px">
+<dt style="color: #8E9BB0">{{t.kStudy}}</dt><dd style="margin: 0">{{t.vStudy}}</dd>
+<dt style="color: #8E9BB0">{{t.kStack}}</dt><dd style="margin: 0">Java, Spring Boot, MySQL</dd>
+<dt style="color: #8E9BB0">{{t.kLocation}}</dt><dd style="margin: 0">Nürnberg / München</dd>
+<dt style="color: #8E9BB0">{{t.kLang}}</dt><dd style="margin: 0">{{t.vLang}}</dd>
+</dl>
+</div>
+
+<div class="rise" style="animation-delay: .08s; margin-top: 30px; padding: 22px 24px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #7CC8FF">{{t.aboutMeTitle}}</h3>
+<p style="margin: 8px 0 0; font-size: 16.5px; line-height: 1.7; color: #D5DBE6; max-width: 52em">{{t.aboutMeText}}</p>
+</div>
+
+<h3 class="rise" style="animation-delay: .12s; margin: 30px 0 14px; font-size: 14px; font-weight: 600; color: #8E9BB0">{{t.bringTitle}}</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div class="card rise" style="animation-delay: .16s; display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<span style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #13202F; color: #7CC8FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+<h4 style="margin: 0; font-size: 17px; font-weight: 600">{{t.b1t}}</h4>
+<p style="margin: 0; font-size: 14.5px; color: #AEB8C8">{{t.b1x}}</p>
+</div>
+<div class="card rise" style="animation-delay: .22s; display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<span style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #13202F; color: #7CC8FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg></span>
+<h4 style="margin: 0; font-size: 17px; font-weight: 600">{{t.b2t}}</h4>
+<p style="margin: 0; font-size: 14.5px; color: #AEB8C8">{{t.b2x}}</p>
+</div>
+<div class="card rise" style="animation-delay: .28s; display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<span style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #13202F; color: #7CC8FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+<h4 style="margin: 0; font-size: 17px; font-weight: 600">{{t.b3t}}</h4>
+<p style="margin: 0; font-size: 14.5px; color: #AEB8C8">{{t.b3x}}</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px">
+<button class="lift rise" onClick="{{goProjects}}" style="animation-delay: .32s; display: flex; gap: 16px; align-items: center; padding: 14px; text-align: left; cursor: pointer; color: #E8ECF3; font: inherit; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<img src="assets/this-week.png" alt="" style="flex: none; width: 112px; height: 70px; object-fit: cover; object-position: left top; border-radius: 8px; background: #EEF1FD">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; color: #8E9BB0">{{t.featProject}}</span><span style="display: block; font-weight: 600; font-size: 16px">WG Putzplan</span><span style="display: block; font-size: 13.5px; color: #AEB8C8">{{t.featProjectSub}}</span></span>
+<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #7CC8FF"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+</button>
+<button class="lift rise" onClick="{{goUpdates}}" style="animation-delay: .38s; display: flex; gap: 16px; align-items: center; padding: 14px 18px; text-align: left; cursor: pointer; color: #E8ECF3; font: inherit; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<span class="now" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #12241A; color: #8FE3B0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M12 15v6"/></svg></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; color: #8E9BB0">{{t.latestUpdate}} · {{latest.date}}</span><span style="display: block; font-weight: 600; font-size: 15px">{{latest.msg}}</span></span>
+<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #7CC8FF"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{pvProjects}}" hint-placeholder-val="{{ false }}">
+<div class="rise">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #8FE3B0"><span style="width: 7px; height: 7px; border-radius: 50%; background: #6EE7A0"></span>{{t.liveUsed}}</span>
+<h2 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.03em">WG Putzplan</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a class="btn" href="https://wg-putzplan-frontend.vercel.app" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #7CC8FF; color: #0B1220; font-weight: 600; text-decoration: none">{{t.liveApp}}</a>
+<a class="btn ghost" href="https://github.com/bdivank-rgb/wg-putzplan" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #36425A; color: #E8ECF3; font-weight: 600; text-decoration: none">GitHub</a>
+</div>
+</div>
+
+<div style="margin-top: 22px; padding: 22px 24px; border-radius: 14px; background: #0E131B; border: 1px solid #222C3D">
+<h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #7CC8FF">{{t.ideaTitle}}</h3>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.65; color: #D5DBE6; max-width: 46em">{{t.ideaText}}</p>
+</div>
+
+<div style="margin-top: 16px; border: 1px solid #222C3D; border-radius: 14px; overflow: hidden">
+<div style="display: flex; justify-content: flex-end; padding: 8px; background: #0E131B; border-bottom: 1px solid #222C3D">
+<div role="tablist" aria-label="Screens" style="display: flex; gap: 4px; padding: 3px; border-radius: 9px; background: #0B0F15">
+<button class="btn" role="tab" data-shottab="week" aria-selected="{{isWeek}}" onClick="{{showWeek}}" style="{{weekTab}}">{{t.tabWeek}}</button>
+<button class="btn" role="tab" data-shottab="rot" aria-selected="{{isRot}}" onClick="{{showRot}}" style="{{rotTab}}">{{t.tabRotation}}</button>
+</div>
+</div>
+<div style="position: relative; aspect-ratio: 16 / 9.6; background: #EEF1FD">
+<img class="shot" data-shotimg="week" src="assets/this-week.png" alt="{{t.altWeek}}" style="{{weekImg}}">
+<img class="shot" data-shotimg="rot" src="assets/rotation.png" alt="{{t.altRotation}}" style="{{rotImg}}">
+</div>
+</div>
+
+<h3 style="margin: 40px 0 22px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; letter-spacing: -0.02em">{{t.journeyTitle}}</h3>
+<ol style="list-style: none; margin: 0 0 0 6px; padding: 0 0 0 28px; border-left: 1px solid #2A3548; display: flex; flex-direction: column; gap: 30px">
+<sc-for list="{{journey}}" as="j" hint-placeholder-count="5">
+<li style="position: relative">
+<span style="{{j.dot}}"></span>
+<div style="font-size: 13px; font-weight: 600; color: #8E9BB0">{{j.date}}</div>
+<h4 style="margin: 2px 0 0; font-size: 19px; font-weight: 600; line-height: 1.35">{{j.title}}</h4>
+<p style="margin: 6px 0 0; color: #C3CBD8; max-width: 44em">{{j.text}}</p>
+<sc-if value="{{j.isPush}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 1 1 300px; max-width: 380px; min-width: 0; background: #0E131B; border: 1px solid #263043; border-radius: 24px; padding: 18px 14px 14px">
+<div style="text-align: center; padding-bottom: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; line-height: 1">19:00</div>
+<div style="margin-top: 4px; font-size: 13px; color: #8E9BB0">{{t.lockDate}}</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{notifs}}" as="n" hint-placeholder-count="4">
+<div class="pop" style="{{n.style}}">
+<img src="assets/icon-192.png" alt="" style="width: 32px; height: 32px; border-radius: 8px; flex: none">
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px"><span style="font-weight: 600">WG Putzplan</span><span style="color: #8E9BB0">{{n.when}}</span></div>
+<div style="margin-top: 1px; font-size: 13.5px; line-height: 1.4; color: #C9D1DE">{{n.text}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; border: 1px solid #222C3D; border-radius: 14px; overflow: hidden">
+<sc-for list="{{schedule}}" as="r" hint-placeholder-count="4">
+<div style="padding: 11px 14px; border-top: 1px solid #1A2230; background: #0E131B">
+<code style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9EE0A8">{{r.cron}}</code>
+<span style="font-size: 14px; color: #C3CBD8">{{r.who}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ol>
+<p style="margin: 34px 0 0; padding-top: 18px; border-top: 1px solid #1E2736; font-size: 14px; color: #8E9BB0">{{t.frontendNote}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{pvUpdates}}" hint-placeholder-val="{{ false }}">
+<div class="rise">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.03em">{{t.updTitle}}</h2>
+<p style="margin: 10px 0 0; color: #C3CBD8; max-width: 34em">{{t.updText}}</p>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid #263043; font-size: 13px; color: #AEB8C8"><span style="width: 7px; height: 7px; border-radius: 50%; background: #6EE7A0"></span>{{t.updSource}}</span>
+</div>
+<div style="margin-top: 26px; display: flex; flex-direction: column; gap: 26px">
+<sc-for list="{{updateDays}}" as="d" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px">
+<div style="flex: 0 0 130px; font-size: 14px; font-weight: 600; color: #8E9BB0; padding-top: 12px">{{d.label}}</div>
+<div style="flex: 1 1 380px; min-width: 0; border-left: 1px solid #2A3548; padding-left: 22px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{d.items}}" as="u" hint-placeholder-count="3">
+<a class="ep" href="{{u.url}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; border-radius: 10px; border: 1px solid #1E2736; background: #0E131B; color: #E8ECF3; text-decoration: none">
+<span style="{{u.badge}}">{{u.repoLabel}}</span>
+<span style="flex: 1 1 240px; min-width: 0; font-size: 15px">{{u.msg}}</span>
+<code style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8E9BB0">{{u.sha}}</code>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{pvSkills}}" hint-placeholder-val="{{ false }}">
+<div class="rise">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.03em">Skills</h2>
+<sc-for list="{{skillGroups}}" as="g" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 18px 0; border-top: 1px solid #1E2736">
+<div style="flex: 0 0 150px; color: #8E9BB0; font-size: 14px; padding-top: 6px">{{g.label}}</div>
+<div style="flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3"><span class="chip" style="padding: 6px 13px; border-radius: 999px; background: #0E131B; border: 1px solid #2A3548; font-size: 14px; color: #D5DBE6">{{it}}</span></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{pvExperience}}" hint-placeholder-val="{{ false }}">
+<div>
+<h2 class="rise" style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.03em">{{t.expTitle}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<article class="card rise" style="animation-delay: .06s; padding: 22px 24px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline">
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">{{t.jobTitle}}</h3>
+<span class="now" style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #12241A; color: #8FE3B0; font-size: 12.5px; font-weight: 600">{{t.lidlSince}}</span>
+</div>
+<p style="margin: 2px 0 0; color: #8E9BB0">Lidl, Fürth</p>
+<ul style="margin: 12px 0 0; padding-left: 18px; color: #C3CBD8; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{t.lidlPoints}}" as="pt" hint-placeholder-count="3"><li>{{pt}}</li></sc-for>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px">
+<sc-for list="{{t.lidlTags}}" as="tg" hint-placeholder-count="3"><span class="chip" style="padding: 4px 11px; border-radius: 999px; background: #0B0F15; border: 1px solid #2A3548; font-size: 13px; color: #D5DBE6">{{tg}}</span></sc-for>
+</div>
+</article>
+<article class="card rise" style="animation-delay: .14s; padding: 22px 24px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline">
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">{{t.shoeTitle}}</h3>
+<span style="padding: 3px 10px; border-radius: 999px; background: #161D29; color: #AEB8C8; font-size: 12.5px; font-weight: 600">{{t.shoeWhen}}</span>
+</div>
+<p style="margin: 2px 0 0; color: #8E9BB0">Shoe4You</p>
+<ul style="margin: 12px 0 0; padding-left: 18px; color: #C3CBD8; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{t.shoePoints}}" as="pt" hint-placeholder-count="3"><li>{{pt}}</li></sc-for>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px">
+<sc-for list="{{t.shoeTags}}" as="tg" hint-placeholder-count="3"><span class="chip" style="padding: 4px 11px; border-radius: 999px; background: #0B0F15; border: 1px solid #2A3548; font-size: 13px; color: #D5DBE6">{{tg}}</span></sc-for>
+</div>
+</article>
+</div>
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="rise" style="animation-delay: .2s; padding: 20px 22px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #7CC8FF">{{t.carryTitle}}</h3>
+<p style="margin: 8px 0 0; font-size: 15px; color: #C3CBD8">{{t.carryText}}</p>
+</div>
+<button class="lift rise" onClick="{{goProjects}}" style="animation-delay: .26s; display: flex; flex-direction: column; gap: 10px; padding: 16px; text-align: left; cursor: pointer; color: #E8ECF3; font: inherit; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<img src="assets/rotation.png" alt="" style="width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: left top; border-radius: 8px; background: #EEF1FD">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span><span style="display: block; font-size: 13px; color: #8E9BB0">{{t.sideProject}}</span><span style="display: block; font-weight: 600">WG Putzplan</span></span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #7CC8FF"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+</button>
+</aside>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{pvEducation}}" hint-placeholder-val="{{ false }}">
+<div>
+<h2 class="rise" style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.03em">{{t.eduTitle}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{eduCards}}" as="ed" hint-placeholder-count="2">
+<article class="card rise" style="{{ed.style}}">
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<span style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #13202F; color: #7CC8FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c2 1.6 4 2.4 6 2.4s4-.8 6-2.4v-5"/></svg></span>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline">
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35">{{ed.title}}</h3>
+<span style="{{ed.badge}}">{{ed.when}}</span>
+</div>
+<p style="margin: 4px 0 0; color: #8E9BB0">{{ed.where}}</p>
+<p style="margin: 10px 0 0; color: #C3CBD8">{{ed.note}}</p>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="rise" style="animation-delay: .2s; padding: 20px 22px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<h3 style="margin: 0 0 14px; font-size: 14px; font-weight: 600; color: #7CC8FF">{{t.langTitle2}}</h3>
+<sc-for list="{{langs}}" as="lg" hint-placeholder-count="2">
+<div style="margin-bottom: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>{{lg.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8FE3B0">C1</span></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 8px">
+<sc-for list="{{lg.segs}}" as="sg" hint-placeholder-count="6"><span class="seg" style="{{sg}}"></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 4px; font-size: 11px; color: #8E9BB0; text-align: center"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 14px; color: #AEB8C8">{{t.langNote}}</p>
+</div>
+<div class="rise" style="animation-delay: .28s; padding: 20px 22px; background: #0E131B; border: 1px solid #222C3D; border-radius: 14px">
+<h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #7CC8FF">{{t.selfTitle}}</h3>
+<p style="margin: 8px 0 12px; font-size: 14.5px; color: #C3CBD8">{{t.selfText}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{selfTaught}}" as="st" hint-placeholder-count="5"><span class="chip" style="padding: 4px 11px; border-radius: 999px; background: #0B0F15; border: 1px solid #2A3548; font-size: 13px; color: #D5DBE6">{{st}}</span></sc-for>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{pvContact}}" hint-placeholder-val="{{ false }}">
+<div class="rise">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4vw, 50px); line-height: 1.05; letter-spacing: -0.03em">{{t.contactTitle}}</h2>
+<p style="margin: 14px 0 0; font-size: 18px; color: #C3CBD8; max-width: 32em">{{t.contactText}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 28px">
+<a class="btn" href="mailto:divankbhardwaj5@gmail.com" style="display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 14px; background: #7CC8FF; color: #0B1220; text-decoration: none"><span style="font-size: 13px; font-weight: 600; opacity: .75">E-Mail</span><span style="font-weight: 600">divankbhardwaj5@gmail.com</span></a>
+<a class="btn ghost" href="https://www.linkedin.com/in/divank-bhardwaj-0783a542a" style="display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 14px; border: 1px solid #36425A; color: #E8ECF3; text-decoration: none"><span style="font-size: 13px; color: #8E9BB0">LinkedIn</span><span style="font-weight: 600">Divank Bhardwaj</span></a>
+<a class="btn ghost" href="https://github.com/bdivank-rgb" style="display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 14px; border: 1px solid #36425A; color: #E8ECF3; text-decoration: none"><span style="font-size: 13px; color: #8E9BB0">GitHub</span><span style="font-weight: 600">bdivank-rgb</span></a>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<template data-region="footer">
+<footer style="max-width: 1240px; margin: 0 auto; padding: 0 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #8E9BB0">
+<span>© 2026 Divank Bhardwaj</span>
+<span>{{t.footer}}</span>
+</footer>
+</template>
+<script src="app.js"></script>
+</body>
+</html>
